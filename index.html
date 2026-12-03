@@ -277,7 +277,15 @@
 
         <!-- SECCIÓN 6: FOTOS -->
         <div class="bg-white shadow-sm border border-slate-200 p-6 rounded-lg">
-            <h2 class="text-lg font-bold text-[#004481] border-b border-[#0071b9] pb-2 mb-4">REGISTRO FOTOGRÁFICO</h2>
+            <div class="flex flex-wrap justify-between items-center border-b border-[#0071b9] pb-2 mb-4 gap-2">
+                <h2 class="text-lg font-bold text-[#004481]">REGISTRO FOTOGRÁFICO</h2>
+                <!-- Interruptor para activar/desactivar la marca de agua -->
+                <label class="inline-flex items-center cursor-pointer select-none bg-slate-50 px-3 py-1.5 rounded-full border border-slate-200 shadow-sm">
+                    <input type="checkbox" id="watermarkToggle" class="sr-only peer" checked onchange="document.getElementById('watermarkToggleLabel').innerText = this.checked ? 'Marca de agua GPS: Activada' : 'Marca de agua GPS: Desactivada';">
+                    <div class="relative w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#0071b9]"></div>
+                    <span class="ms-2 text-xs font-semibold text-slate-700" id="watermarkToggleLabel">Marca de agua GPS: Activada</span>
+                </label>
+            </div>
             <div class="flex gap-4 mb-6">
                 <label class="flex-1 bg-[#0071b9] hover:bg-[#0055a5] text-white text-center py-2.5 rounded cursor-pointer transition-colors text-sm font-semibold flex items-center justify-center gap-2 shadow-sm">
                     Tomar Foto <input type="file" accept="image/*" capture="environment" id="cameraInput" class="hidden">
@@ -634,36 +642,39 @@
 
         async function processImageFile(file) {
             return new Promise(async (resolve) => {
+                const applyWatermark = document.getElementById('watermarkToggle') ? document.getElementById('watermarkToggle').checked : true;
                 
-                // Extraer metadatos EXIF
+                // Extraer metadatos EXIF solo si la marca de agua está activada
                 let lat = currentLat;
                 let lon = currentLon;
                 let acc = currentAcc || 0;
                 let photoDate = new Date();
                 let isExifGPS = false;
 
-                try {
-                    const exifData = await exifr.parse(file);
-                    if (exifData) {
-                        if (exifData.latitude && exifData.longitude) {
-                            lat = exifData.latitude;
-                            lon = exifData.longitude;
-                            isExifGPS = true;
+                if (applyWatermark) {
+                    try {
+                        const exifData = await exifr.parse(file);
+                        if (exifData) {
+                            if (exifData.latitude && exifData.longitude) {
+                                lat = exifData.latitude;
+                                lon = exifData.longitude;
+                                isExifGPS = true;
+                            }
+                            if (exifData.DateTimeOriginal) {
+                                photoDate = new Date(exifData.DateTimeOriginal);
+                            } else if (exifData.CreateDate) {
+                                photoDate = new Date(exifData.CreateDate);
+                            }
                         }
-                        if (exifData.DateTimeOriginal) {
-                            photoDate = new Date(exifData.DateTimeOriginal);
-                        } else if (exifData.CreateDate) {
-                            photoDate = new Date(exifData.CreateDate);
-                        }
+                    } catch (err) {
+                        console.warn("No EXIF data found or error parsing", err);
                     }
-                } catch (err) {
-                    console.warn("No EXIF data found or error parsing", err);
-                }
 
-                if (lat === null) {
-                    alert("Esperando señal GPS para fotos sin EXIF."); 
-                    resolve();
-                    return; 
+                    if (lat === null) {
+                        alert("Esperando señal GPS para fotos sin EXIF. Si deseas subirla sin coordenadas, desactiva la 'Marca de agua GPS'."); 
+                        resolve();
+                        return; 
+                    }
                 }
 
                 const reader = new FileReader();
@@ -675,28 +686,30 @@
                         canvas.width = img.width * scale; canvas.height = img.height * scale;
                         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
                         
-                        const dateStr = photoDate.toLocaleDateString('es-PE', {day:'2-digit', month:'2-digit', year:'numeric'}).replace(/\//g, ':');
-                        const timeStr = photoDate.toLocaleTimeString('es-PE');
-                        
-                        const topBoxW = canvas.width * 0.35, topBoxH = canvas.height * 0.05;
-                        ctx.fillStyle = 'black'; ctx.fillRect(canvas.width - topBoxW, 0, topBoxW, topBoxH);
-                        ctx.font = `bold ${Math.floor(canvas.height * 0.025)}px Arial`; ctx.fillStyle = '#4ade80';
-                        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('GEOPHOTO VERIFIED', canvas.width - (topBoxW/2), topBoxH/2);
+                        if (applyWatermark) {
+                            const dateStr = photoDate.toLocaleDateString('es-PE', {day:'2-digit', month:'2-digit', year:'numeric'}).replace(/\//g, ':');
+                            const timeStr = photoDate.toLocaleTimeString('es-PE');
+                            
+                            const topBoxW = canvas.width * 0.35, topBoxH = canvas.height * 0.05;
+                            ctx.fillStyle = 'black'; ctx.fillRect(canvas.width - topBoxW, 0, topBoxW, topBoxH);
+                            ctx.font = `bold ${Math.floor(canvas.height * 0.025)}px Arial`; ctx.fillStyle = '#4ade80';
+                            ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('GEOPHOTO VERIFIED', canvas.width - (topBoxW/2), topBoxH/2);
 
-                        const bandHeight = canvas.height * 0.15, startY = canvas.height - bandHeight - (canvas.height * 0.005);
-                        ctx.fillStyle = 'rgba(15, 23, 42, 0.85)'; ctx.fillRect(0, startY, canvas.width, bandHeight);
-                        ctx.fillStyle = '#4ade80'; ctx.fillRect(0, startY, canvas.width, canvas.height * 0.005);
+                            const bandHeight = canvas.height * 0.15, startY = canvas.height - bandHeight - (canvas.height * 0.005);
+                            ctx.fillStyle = 'rgba(15, 23, 42, 0.85)'; ctx.fillRect(0, startY, canvas.width, bandHeight);
+                            ctx.fillStyle = '#4ade80'; ctx.fillRect(0, startY, canvas.width, canvas.height * 0.005);
 
-                        ctx.textAlign = 'left'; ctx.font = `bold ${Math.floor(canvas.height * 0.035)}px Arial`;
-                        const padX = canvas.width * 0.02;
-                        
-                        const accString = isExifGPS ? "(Metadatos Originales)" : `(±${Math.round(acc)}m)`;
+                            ctx.textAlign = 'left'; ctx.font = `bold ${Math.floor(canvas.height * 0.035)}px Arial`;
+                            const padX = canvas.width * 0.02;
+                            
+                            const accString = isExifGPS ? "(Metadatos Originales)" : `(±${Math.round(acc)}m)`;
 
-                        ctx.fillStyle = '#fbbf24'; ctx.fillText(`FECHA / HORA: ${dateStr} ${timeStr}`, padX, startY + (bandHeight * 0.35));
-                        ctx.fillStyle = 'white'; ctx.fillText(`COORD: ${lat.toFixed(6)}°, ${lon.toFixed(6)}° ${accString}`, padX, startY + (bandHeight * 0.65));
-                        ctx.fillText(`DMS: ${formatDMS(lat, true)} | ${formatDMS(lon, false)}`, padX, startY + (bandHeight * 0.95));
+                            ctx.fillStyle = '#fbbf24'; ctx.fillText(`FECHA / HORA: ${dateStr} ${timeStr}`, padX, startY + (bandHeight * 0.35));
+                            ctx.fillStyle = 'white'; ctx.fillText(`COORD: ${lat.toFixed(6)}°, ${lon.toFixed(6)}° ${accString}`, padX, startY + (bandHeight * 0.65));
+                            ctx.fillText(`DMS: ${formatDMS(lat, true)} | ${formatDMS(lon, false)}`, padX, startY + (bandHeight * 0.95));
+                        }
 
-                        photosData.push({ id: 'photo_' + Date.now(), image: canvas.toDataURL('image/jpeg', 0.85), description: '' });
+                        photosData.push({ id: 'photo_' + Date.now() + '_' + Math.floor(Math.random() * 1000), image: canvas.toDataURL('image/jpeg', 0.85), description: '' });
                         renderPhotos(); triggerAutoSave(); resolve();
                     };
                     img.src = e.target.result;
@@ -710,13 +723,21 @@
 
         function renderPhotos() {
             const list = document.getElementById('photoList'); list.innerHTML = '';
-            photosData.forEach((p) => {
+            photosData.forEach((p, idx) => {
                 const div = document.createElement('div');
                 div.className = "border border-slate-200 rounded p-2 bg-white shadow-sm flex flex-col gap-2 relative";
                 div.innerHTML = `
-                    <div class="absolute top-1 right-1 flex gap-1 z-10">
-                        <button onclick="previewPhoto('${p.id}')" class="bg-[#0071b9] text-white rounded w-8 h-8 flex items-center justify-center font-bold">O</button>
-                        <button onclick="removePhoto('${p.id}')" class="bg-red-500 text-white rounded w-8 h-8 flex items-center justify-center font-bold">X</button>
+                    <div class="flex justify-between items-center gap-1 pb-1 border-b border-slate-100">
+                        <div class="flex items-center gap-1">
+                            <span class="bg-[#004481] text-white text-[11px] font-bold px-2 py-0.5 rounded">#${idx + 1}</span>
+                            ${idx > 0 ? `<button onclick="movePhotoToFirst(${idx})" class="bg-slate-100 hover:bg-blue-100 text-[#004481] border border-slate-200 rounded px-2 py-0.5 text-xs font-bold transition-colors" title="Mover al primer lugar">1°</button>` : ''}
+                            ${idx > 0 ? `<button onclick="movePhoto(${idx}, -1)" class="bg-slate-100 hover:bg-blue-100 text-[#004481] border border-slate-200 rounded px-2 py-0.5 text-xs font-bold transition-colors" title="Mover atrás">◀</button>` : ''}
+                            ${idx < photosData.length - 1 ? `<button onclick="movePhoto(${idx}, 1)" class="bg-slate-100 hover:bg-blue-100 text-[#004481] border border-slate-200 rounded px-2 py-0.5 text-xs font-bold transition-colors" title="Mover adelante">▶</button>` : ''}
+                        </div>
+                        <div class="flex gap-1">
+                            <button onclick="previewPhoto('${p.id}')" class="bg-[#0071b9] hover:bg-[#0055a5] text-white rounded w-7 h-7 flex items-center justify-center text-xs font-bold transition-colors" title="Ver foto completa">O</button>
+                            <button onclick="removePhoto('${p.id}')" class="bg-red-500 hover:bg-red-600 text-white rounded w-7 h-7 flex items-center justify-center text-xs font-bold transition-colors" title="Eliminar foto">X</button>
+                        </div>
                     </div>
                     <img src="${p.image}" class="w-full h-48 object-contain bg-slate-900 rounded" crossorigin="Anonymous" />
                     <textarea placeholder="Descripción..." class="input-clean text-xs mt-1" rows="2" onchange="updateDesc('${p.id}', this.value)">${p.description}</textarea>
@@ -724,6 +745,25 @@
                 list.appendChild(div);
             });
         }
+
+        // Funciones para reordenar las fotografías
+        window.movePhoto = (index, direction) => {
+            const newIndex = index + direction;
+            if (newIndex < 0 || newIndex >= photosData.length) return;
+            const temp = photosData[index];
+            photosData[index] = photosData[newIndex];
+            photosData[newIndex] = temp;
+            renderPhotos();
+            triggerAutoSave();
+        };
+
+        window.movePhotoToFirst = (index) => {
+            if (index <= 0 || index >= photosData.length) return;
+            const [item] = photosData.splice(index, 1);
+            photosData.unshift(item);
+            renderPhotos();
+            triggerAutoSave();
+        };
 
         window.removePhoto = (id) => { photosData = photosData.filter(p => p.id !== id); renderPhotos(); triggerAutoSave(); };
         window.updateDesc = (id, val) => { const p = photosData.find(x => x.id === id); if(p) { p.description = val; triggerAutoSave(); } };
