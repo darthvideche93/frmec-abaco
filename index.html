@@ -83,190 +83,179 @@
                         <p class="text-[10px] text-blue-200 font-light" id="currentUserDisplay">Conectando...</p>
                     </div>
                 </div>
-            </div>
-            
-            <div class="flex flex-wrap items-center justify-center gap-2">
-                <div id="gpsIndicatorContainer" class="bg-[#003366] text-blue-200 text-xs py-1.5 px-3 rounded flex items-center">
-                    <span id="gpsIndicator" class="w-2 h-2 rounded-full bg-yellow-500 mr-2"></span> GPS Buscando...
+                <div class="flex items-center gap-2">
+                    <span id="gpsIndicatorContainer" class="text-xs bg-white/10 px-2.5 py-1 rounded-full flex items-center text-blue-100">
+                        <span class="w-2 h-2 rounded-full bg-yellow-400 mr-2 animate-pulse"></span> Buscando GPS...
+                    </span>
                 </div>
-                <!-- Botones Dinámicos según Rol -->
-                <button id="btnBackToAdmin" onclick="showAdminDashboard()" class="hidden bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-bold text-xs py-1.5 px-3 rounded shadow transition-colors flex items-center gap-1">
-                    « Volver al Panel
-                </button>
-                <button id="btnNewReport" onclick="createNewReport()" class="bg-transparent hover:bg-white/10 text-white text-xs py-1.5 px-3 rounded border border-white/30 transition-colors flex items-center gap-1">
-                    Nuevo
-                </button>
-                <button id="btnMyReports" onclick="showReportsList()" class="bg-transparent hover:bg-white/10 text-white text-xs py-1.5 px-3 rounded border border-white/30 transition-colors flex items-center gap-1">
-                    Mis Reportes
-                </button>
-                <button id="btnSaveReport" onclick="saveCurrentReportToCloud()" class="bg-[#0071b9] hover:bg-[#0055a5] text-white text-xs py-1.5 px-4 rounded transition-colors font-semibold shadow flex items-center gap-1">
-                    Guardar
-                </button>
-                <button onclick="logoutUser()" class="bg-red-500 hover:bg-red-600 text-white text-xs py-1.5 px-3 rounded font-bold shadow transition-colors ml-2">
-                    Salir
-                </button>
             </div>
-        </div>
-        
-        <!-- Barra de Exportación -->
-        <div id="exportBar" class="max-w-5xl mx-auto mt-4 pt-3 border-t border-[#0055a5] flex flex-wrap justify-between items-center gap-3">
-            <span class="text-sm font-semibold text-blue-50">Exportar Reporte:</span>
-            <div class="flex flex-wrap gap-2">
-                <button onclick="exportToPDF(true)" class="bg-white text-[#004481] hover:bg-gray-100 text-xs py-1.5 px-4 rounded shadow font-semibold flex items-center gap-1 transition-colors">PDF Asegurado</button>
-                <button onclick="exportToPDF(false)" class="bg-white text-[#004481] hover:bg-gray-100 text-xs py-1.5 px-4 rounded shadow font-semibold flex items-center gap-1 transition-colors">PDF Completo</button>
-                <button onclick="exportToZIP()" class="bg-white text-[#004481] hover:bg-gray-100 text-xs py-1.5 px-4 rounded shadow font-semibold flex items-center gap-1 transition-colors">ZIP Fotos</button>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <button id="btnBackToAdmin" onclick="showAdminDashboard()" class="hidden bg-amber-400 hover:bg-amber-500 text-slate-900 px-3 py-1.5 rounded text-xs font-bold shadow transition-colors">« Volver al Panel</button>
+                <button id="btnNewReport" onclick="createNewReport()" class="bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded text-xs font-semibold transition-colors">Nuevo</button>
+                <button id="btnMyReports" onclick="showReportsList()" class="bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded text-xs font-semibold transition-colors">Reportes</button>
+                <button id="btnSaveReport" onclick="saveCurrentReportToCloud()" class="bg-[#0071b9] hover:bg-[#0055a5] text-white px-4 py-1.5 rounded text-xs font-bold shadow transition-colors">Guardar</button>
+                <button onclick="logoutUser()" class="bg-red-500/80 hover:bg-red-600 text-white px-3 py-1.5 rounded text-xs font-semibold transition-colors">Salir</button>
             </div>
         </div>
     </header>
 
-    <!-- DASHBOARD ADMINISTRADOR (Oculto por defecto) -->
-    <div id="adminDashboard" class="hidden max-w-5xl mx-auto p-4 space-y-6 mt-4">
-        <div class="bg-white shadow-sm border border-slate-200 p-6 rounded-lg">
-            <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4 border-b border-[#0071b9] pb-4">
-                <h2 class="text-2xl font-bold text-[#004481]">Panel de Control General</h2>
-                <div class="flex gap-2 w-full md:w-auto">
-                    <input type="text" id="adminSearchInput" onkeyup="filterAdminTable()" placeholder="Buscar inspector o asegurado..." class="input-clean bg-slate-50 px-3 py-2 rounded border-none w-full md:w-64">
-                    <button onclick="loadAdminReports()" class="bg-[#0071b9] text-white px-4 py-2 rounded text-sm font-bold shadow hover:bg-[#0055a5] flex-shrink-0">Actualizar</button>
-                </div>
-            </div>
-            
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse" id="adminTable">
-                    <thead>
-                        <tr class="bg-[#004481] text-white text-xs uppercase tracking-wider">
-                            <th class="p-3 rounded-tl">Fecha / Hora</th>
-                            <th class="p-3">Asegurado</th>
-                            <th class="p-3">Distrito</th>
-                            <th class="p-3">Inspector (Correo)</th>
-                            <th class="p-3 text-center rounded-tr">Acción</th>
-                        </tr>
-                    </thead>
-                    <tbody id="adminTableBody" class="text-sm text-slate-700">
-                        <!-- Las filas se llenan con JS -->
-                    </tbody>
-                </table>
+    <!-- BARRA DE EXPORTACIÓN -->
+    <div id="exportBar" class="bg-white border-b border-slate-200 py-2.5 px-4 shadow-sm">
+        <div class="max-w-5xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <span class="text-xs font-bold text-[#004481] uppercase tracking-wider">Exportar Acta:</span>
+            <div class="flex flex-wrap gap-2">
+                <button onclick="exportToPDF(true)" class="bg-white border border-[#0071b9] text-[#0071b9] hover:bg-blue-50 px-3 py-1.5 rounded text-xs font-bold transition-colors shadow-sm">PDF Asegurado</button>
+                <button onclick="exportToPDF(false)" class="bg-[#004481] hover:bg-[#003366] text-white px-3 py-1.5 rounded text-xs font-bold transition-colors shadow-sm">PDF Completo</button>
+                <button onclick="exportToZIP()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded text-xs font-bold transition-colors shadow-sm">ZIP Fotos</button>
             </div>
         </div>
     </div>
 
-    <!-- VISTA DEL INSPECTOR (Formulario Completo) -->
-    <main id="inspectorView" class="max-w-5xl mx-auto p-4 space-y-6 mt-4">
-        <!-- SECCIÓN 1: DATOS DE INSPECCIÓN -->
+    <!-- PANEL DE ADMINISTRADOR (DASHBOARD) -->
+    <section id="adminDashboard" class="hidden max-w-5xl mx-auto p-4 mt-4">
         <div class="bg-white shadow-sm border border-slate-200 p-6 rounded-lg">
-            <h2 class="text-lg font-bold text-[#004481] border-b pb-2 mb-5 border-[#0071b9]">FICHA DE DATOS DE INSPECCIÓN</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4" id="inspectionForm">
-                <div><label class="label-clean">Nombre y apellido del propietario</label><input type="text" id="propNombre" class="input-clean"></div>
-                <div><label class="label-clean">Nro. de DNI del propietario</label><input type="tel" inputmode="numeric" id="propDNI" class="input-clean"></div>
-                <div><label class="label-clean">Nombre y apellido del representante</label><input type="text" id="repNombre" class="input-clean"></div>
-                <div><label class="label-clean">Nro. de DNI del representante</label><input type="tel" inputmode="numeric" id="repDNI" class="input-clean"></div>
-                <div class="md:col-span-2"><label class="label-clean">Dirección</label><input type="text" id="domicilio" class="input-clean"></div>
-                <div><label class="label-clean">Distrito</label><input type="text" id="distrito" class="input-clean"></div>
-                <div><label class="label-clean">Nro. celular</label><input type="tel" inputmode="numeric" id="celular" class="input-clean"></div>
-                <div><label class="label-clean">Correo</label><input type="email" id="correo" class="input-clean"></div>
-                <div><label class="label-clean">Fecha de inspección</label><input type="date" id="fechaInsp" class="input-clean"></div>
-                <div><label class="label-clean">hora de inspección</label><input type="time" id="horaInsp" class="input-clean"></div>
-                <div class="md:col-span-2"><label class="label-clean">Inspector</label><input type="text" id="inspectorNombre" class="input-clean w-1/2"></div>
-            </div>
-        </div>
-
-        <!-- SECCIÓN 2: DESCRIPCIONES -->
-        <div class="bg-white shadow-sm border border-slate-200 p-6 rounded-lg space-y-5">
-            <h2 class="text-lg font-bold text-[#004481] border-b border-[#0071b9] pb-2">DETALLES DEL SINIESTRO</h2>
-            <div><label class="label-clean">Descripción General del Siniestro</label><textarea id="descSiniestro" rows="3" class="input-clean"></textarea></div>
-            <div><label class="label-clean">Descripción del Inmueble</label><textarea id="descInmueble" rows="3" class="input-clean"></textarea></div>
-            <div><label class="label-clean">Descripción de Daños</label><textarea id="descDanos" rows="4" class="input-clean"></textarea></div>
-        </div>
-
-        <!-- SECCIÓN 3: TABLA DE DIMENSIONES -->
-        <div class="bg-white shadow-sm border border-slate-200 p-6 rounded-lg">
-            <div class="flex justify-between items-center mb-4 border-b border-[#0071b9] pb-2">
-                <h2 class="text-lg font-bold text-[#004481]">DIMENSIONES DE LOS DAÑOS</h2>
-                <button onclick="addDamageRow()" class="text-[#0071b9] hover:text-[#004481] text-sm font-semibold flex items-center gap-1">+ Añadir Fila</button>
+            <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4 border-b border-[#0071b9] pb-3">
+                <div>
+                    <h2 class="text-xl font-bold text-[#004481]">PANEL DE CONTROL - REPORTES EN TIEMPO REAL</h2>
+                    <p class="text-xs text-slate-500">Visualiza, edita, exporta o elimina los reportes sincronizados por los inspectores.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
+                    <input type="text" id="adminSearchInput" oninput="filterAdminTable()" placeholder="Buscar asegurado o inspector..." class="border border-slate-300 rounded px-3 py-1.5 text-xs w-full md:w-64 focus:outline-none focus:border-[#0071b9]">
+                    <button onclick="createNewReportFromAdmin()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded text-xs font-bold shadow transition-colors">+ Nuevo Informe</button>
+                    <button onclick="loadAdminReports()" class="bg-[#0071b9] hover:bg-[#0055a5] text-white px-3 py-1.5 rounded text-xs font-bold shadow transition-colors">Actualizar</button>
+                </div>
             </div>
             <div class="overflow-x-auto damage-table-container">
-                <table class="w-full text-left border-collapse damage-table" id="damageTable">
+                <table class="w-full text-left border-collapse damage-table">
                     <thead>
                         <tr>
-                            <th class="w-8">Nro.</th>
-                            <th class="w-1/6">Rubro</th>
-                            <th class="w-1/5">Descripción</th>
-                            <th class="w-1/6">Ubicación(croquis)</th>
-                            <th class="w-12">Und</th>
-                            <th class="w-20">Superficie<br>total</th>
-                            <th class="w-20">Superficie<br>afectada</th>
-                            <th class="w-1/5">Observación</th>
-                            <th class="w-8"></th>
+                            <th>Fecha / Hora</th>
+                            <th>Asegurado / Propietario</th>
+                            <th>Distrito</th>
+                            <th>Inspector</th>
+                            <th>Acciones</th>
                         </tr>
                     </thead>
-                    <tbody id="damageTableBody"></tbody>
+                    <tbody id="adminTableBody"></tbody>
                 </table>
             </div>
         </div>
+    </section>
 
-        <!-- SECCIÓN 4: FIRMAS Y LEGAL -->
-        <div class="bg-white shadow-sm border border-slate-200 p-6 rounded-lg space-y-6">
-            <div class="border border-blue-200 rounded-lg overflow-hidden">
-                <div class="bg-[#0071b9] text-white font-bold py-2 px-3 text-sm">IMPORTANTE (LECTURA OBLIGATORIA)</div>
-                <div class="p-3 text-xs text-justify text-slate-700 bg-blue-50/50 leading-relaxed">
-                    Le informamos que luego del presente levantamiento de información, se procederá con el análisis del siniestro por parte del Ajustador de Seguros seleccionado por usted, de conformidad a lo establecido en la Póliza de Seguros contratada y con la presentación de la documentación que sea requerida de acuerdo a la normativa de seguros vigente.<br><br>
-                    El asegurado no podrá hacer abandono parcial o total de los bienes afectados sin la autorización expresa de la Compañía de Seguros o del Ajustador de Seguros, debiendo darse el debido cuidado para evitar el agravamiento de los daños. Estos bienes podrán ser retirados previa comunicación de la Compañía de Seguros o de la empresa autorizada por esta.
+    <!-- CONTENIDO PRINCIPAL DEL INSPECTOR -->
+    <main id="inspectorView" class="max-w-5xl mx-auto p-4 space-y-6 mt-2">
+        <form id="inspectionForm" onsubmit="event.preventDefault();" class="space-y-6">
+            <!-- SECCIÓN 1: FICHA DE DATOS -->
+            <div class="bg-white shadow-sm border border-slate-200 p-6 rounded-lg">
+                <h2 class="text-lg font-bold text-[#004481] border-b border-[#0071b9] pb-2 mb-4">FICHA DE DATOS DE INSPECCIÓN</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div><label class="label-clean">Nombre y apellido del propietario</label><input type="text" id="propNombre" class="input-clean"></div>
+                    <div><label class="label-clean">Nro. de DNI del propietario</label><input type="text" inputmode="numeric" id="propDNI" class="input-clean"></div>
+                    <div><label class="label-clean">Nombre y apellido del representante</label><input type="text" id="repNombre" class="input-clean"></div>
+                    <div><label class="label-clean">Nro. de DNI del representante</label><input type="text" inputmode="numeric" id="repDNI" class="input-clean"></div>
+                    <div><label class="label-clean">Dirección</label><input type="text" id="domicilio" class="input-clean"></div>
+                    <div><label class="label-clean">Distrito</label><input type="text" id="distrito" class="input-clean"></div>
+                    <div><label class="label-clean">Nro. celular</label><input type="tel" inputmode="numeric" id="celular" class="input-clean"></div>
+                    <div><label class="label-clean">Correo electrónico</label><input type="email" id="correo" class="input-clean"></div>
+                    <div><label class="label-clean">Fecha de inspección</label><input type="date" id="fechaInsp" class="input-clean"></div>
+                    <div><label class="label-clean">Hora de inspección</label><input type="time" id="horaInsp" class="input-clean"></div>
+                    <div class="md:col-span-2"><label class="label-clean">Nombre del Inspector</label><input type="text" id="inspectorNombre" class="input-clean"></div>
                 </div>
             </div>
-            <div class="border border-blue-200 rounded-lg overflow-hidden">
-                <div class="bg-[#0071b9] text-white font-bold py-2 px-3 text-sm">DECLARACIÓN DEL ASEGURADO</div>
-                <div class="p-3 text-xs text-justify text-slate-700 bg-blue-50/50 leading-relaxed">
-                    He leído y estoy de acuerdo con los aspectos importantes mencionados en el párrafo anterior.<br>
-                    Por la presente, acepto el detalle de las partidas afectadas de Edificio o Contenido, registrados en la presente inspección y anexos, no teniendo ninguna objeción a la inspección realizada.<br>
-                    Acepto que toda la documentación relacionada al proceso de ajuste y liquidación de la pérdida por el siniestro reportado sea a través del correo electrónico consignado en la presente acta de inspección, la cual suscribo en señal de conformidad.
-                </div>
-            </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2">
+            <!-- SECCIÓN 2: DESCRIPCIONES -->
+            <div class="bg-white shadow-sm border border-slate-200 p-6 rounded-lg space-y-4">
                 <div>
-                    <div class="flex flex-wrap justify-between items-center mb-2 gap-2">
-                        <label class="block text-sm font-bold text-[#004481]">Firma (Propietario / Rep.):</label>
-                        <div class="flex gap-1">
-                            <label class="bg-white border border-[#0071b9] text-[#0071b9] hover:bg-blue-50 px-2 py-1 rounded text-xs cursor-pointer flex items-center gap-1 font-semibold shadow-sm">
-                                Foto <input type="file" accept="image/*" capture="environment" class="hidden" onchange="setSignatureOrDNIPhoto('canvasFirma', this)">
-                            </label>
-                            <label class="bg-white border border-[#0071b9] text-[#0071b9] hover:bg-blue-50 px-2 py-1 rounded text-xs cursor-pointer flex items-center gap-1 font-semibold shadow-sm">
-                                Subir <input type="file" accept="image/*" class="hidden" onchange="setSignatureOrDNIPhoto('canvasFirma', this)">
-                            </label>
-                        </div>
-                    </div>
-                    <div class="border border-slate-300 rounded bg-white relative h-40">
-                        <canvas id="canvasFirma" class="absolute inset-0 w-full h-full canvas-container"></canvas>
-                        <div class="absolute top-2 right-2 flex gap-1 z-10">
-                            <button onclick="undoCanvas('canvasFirma')" class="bg-gray-100 text-gray-600 px-2 py-1 rounded text-xs hover:bg-gray-200 shadow-sm border border-gray-200 font-bold" title="Deshacer trazo">↩</button>
-                            <button onclick="clearCanvas('canvasFirma')" class="bg-gray-100 text-red-500 font-semibold px-2 py-1 rounded text-xs hover:bg-gray-200 shadow-sm border border-gray-200">Borrar</button>
-                        </div>
+                    <h2 class="text-sm font-bold text-[#004481] uppercase mb-1">Descripción General del Siniestro</h2>
+                    <textarea id="descSiniestro" rows="3" class="input-clean" placeholder="Detalle lo ocurrido según lo indicado en la inspección..."></textarea>
+                </div>
+                <div>
+                    <h2 class="text-sm font-bold text-[#004481] uppercase mb-1">Descripción del Inmueble</h2>
+                    <textarea id="descInmueble" rows="3" class="input-clean" placeholder="Características constructivas, niveles, distribución..."></textarea>
+                </div>
+                <div>
+                    <h2 class="text-sm font-bold text-[#004481] uppercase mb-1">Descripción de Daños</h2>
+                    <textarea id="descDanos" rows="4" class="input-clean" placeholder="Detalle de afectaciones por ambientes y niveles..."></textarea>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 3: TABLA DE DIMENSIONES DE DAÑOS -->
+            <div class="bg-white shadow-sm border border-slate-200 p-6 rounded-lg">
+                <div class="flex justify-between items-center mb-4 border-b border-[#0071b9] pb-2">
+                    <h2 class="text-lg font-bold text-[#004481]">DIMENSIONES DE DAÑOS</h2>
+                    <button type="button" onclick="addDamageRow()" class="bg-[#0071b9] hover:bg-[#0055a5] text-white px-3 py-1.5 text-xs rounded font-semibold transition-colors shadow-sm">+ Añadir Fila</button>
+                </div>
+                <div class="overflow-x-auto damage-table-container">
+                    <table class="w-full text-left border-collapse damage-table">
+                        <thead>
+                            <tr>
+                                <th class="w-10">N°</th>
+                                <th>Rubro</th>
+                                <th>Descripción</th>
+                                <th>Ubicación (croquis)</th>
+                                <th class="w-20">Und</th>
+                                <th class="w-24">Superficie total</th>
+                                <th class="w-24">Superficie afectada</th>
+                                <th>Observación</th>
+                                <th class="w-10"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="damageTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 4: DISCLAIMERS Y FIRMA -->
+            <div class="bg-white shadow-sm border border-slate-200 p-6 rounded-lg space-y-4">
+                <div class="border border-[#0071b9] rounded-lg overflow-hidden">
+                    <div class="bg-[#0071b9] text-white px-4 py-1.5 font-bold text-xs tracking-wide">IMPORTANTE (LECTURA OBLIGATORIA)</div>
+                    <div class="p-3 bg-blue-50/60 text-xs text-slate-700 space-y-2 leading-relaxed">
+                        <p>Le informamos que luego del presente levantamiento de información, se procederá con el análisis del siniestro por parte del Ajustador de Seguros seleccionado por usted, de conformidad a lo establecido en la Póliza de Seguros contratada y con la presentación de la documentación que sea requerida de acuerdo a la normativa de seguros vigente.</p>
+                        <p>El asegurado no podrá hacer abandono parcial o total de los bienes afectados sin la autorización expresa de la Compañía de Seguros o del Ajustador de Seguros, debiendo darse el debido cuidado para evitar el agravamiento de los daños. Estos bienes podrán ser retirados previa comunicación de la Compañía de Seguros o de la empresa autorizada por esta.</p>
                     </div>
                 </div>
 
-                <div>
-                    <div class="flex flex-wrap justify-between items-center mb-2 gap-2">
-                        <label class="block text-sm font-bold text-[#004481]">DNI:</label>
-                        <div class="flex gap-1">
-                            <label class="bg-white border border-[#0071b9] text-[#0071b9] hover:bg-blue-50 px-2 py-1 rounded text-xs cursor-pointer flex items-center gap-1 font-semibold shadow-sm">
-                                Foto <input type="file" accept="image/*" capture="environment" class="hidden" onchange="setSignatureOrDNIPhoto('canvasDNI', this)">
-                            </label>
-                            <label class="bg-white border border-[#0071b9] text-[#0071b9] hover:bg-blue-50 px-2 py-1 rounded text-xs cursor-pointer flex items-center gap-1 font-semibold shadow-sm">
-                                Subir <input type="file" accept="image/*" class="hidden" onchange="setSignatureOrDNIPhoto('canvasDNI', this)">
-                            </label>
+                <div class="border border-[#0071b9] rounded-lg overflow-hidden">
+                    <div class="bg-[#0071b9] text-white px-4 py-1.5 font-bold text-xs tracking-wide">DECLARACIÓN DEL ASEGURADO</div>
+                    <div class="p-3 bg-blue-50/60 text-xs text-slate-700 space-y-1.5 leading-relaxed">
+                        <p>He leído y estoy de acuerdo con los aspectos importantes mencionados en el párrafo anterior.</p>
+                        <p>Por la presente, acepto el detalle de las partidas afectadas de Edificio o Contenido, registrados en la presente inspección y anexos, no teniendo ninguna objeción a la inspección realizada.</p>
+                        <p>Acepto que toda la documentación relacionada al proceso de ajuste y liquidación de la pérdida por el siniestro reportado sea a través del correo electrónico consignado en la presente acta de inspección, la cual suscribo en señal de conformidad.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs font-bold text-[#004481]">Firma (Propietario / Representante)</span>
+                            <div class="flex gap-1.5">
+                                <label class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-0.5 rounded text-[11px] font-semibold cursor-pointer border">Subir<input type="file" accept="image/*" class="hidden" onchange="setSignatureOrDNIPhoto('canvasFirma', this)"></label>
+                                <button type="button" onclick="clearCanvas('canvasFirma')" class="bg-red-50 hover:bg-red-100 text-red-600 px-2 py-0.5 rounded text-[11px] font-semibold border border-red-200">Borrar</button>
+                            </div>
+                        </div>
+                        <div class="border border-slate-300 rounded bg-white relative w-full h-40">
+                            <canvas id="canvasFirma" class="absolute inset-0 w-full h-full canvas-container"></canvas>
                         </div>
                     </div>
-                    <div class="border border-slate-300 rounded bg-white relative h-40">
-                        <canvas id="canvasDNI" class="absolute inset-0 w-full h-full canvas-container"></canvas>
-                        <div class="absolute top-2 right-2 flex gap-1 z-10">
-                            <button onclick="rotateDNIPhoto()" class="bg-blue-50 text-[#004481] px-2 py-1 rounded text-xs hover:bg-blue-100 shadow-sm border border-blue-200 font-bold" title="Rotar foto 90°">↻</button>
-                            <button onclick="toggleDNIFitMode()" id="btnToggleDNIFit" class="bg-blue-50 text-[#004481] px-2 py-1 rounded text-xs hover:bg-blue-100 shadow-sm border border-blue-200 font-bold" title="Alternar llenar / ajustar foto">⛶</button>
-                            <button onclick="undoCanvas('canvasDNI')" class="bg-gray-100 text-gray-600 px-2 py-1 rounded text-xs hover:bg-gray-200 shadow-sm border border-gray-200 font-bold" title="Deshacer trazo">↩</button>
-                            <button onclick="clearCanvas('canvasDNI')" class="bg-gray-100 text-red-500 font-semibold px-2 py-1 rounded text-xs hover:bg-gray-200 shadow-sm border border-gray-200">Borrar</button>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs font-bold text-[#004481]">DNI (Foto o Firma)</span>
+                            <div class="flex gap-1.5">
+                                <button type="button" onclick="rotateDNIPhoto()" class="bg-slate-100 hover:bg-slate-200 text-[#004481] px-2 py-0.5 rounded text-[11px] font-bold border" title="Rotar DNI 90°">↻</button>
+                                <button type="button" onclick="toggleDNIFitMode()" class="bg-slate-100 hover:bg-slate-200 text-[#004481] px-2 py-0.5 rounded text-[11px] font-bold border" title="Alternar llenar / ajustar cuadro">⛶</button>
+                                <label class="bg-[#0071b9] text-white px-2 py-0.5 rounded text-[11px] font-semibold cursor-pointer">Cámara<input type="file" accept="image/*" capture="environment" class="hidden" onchange="setSignatureOrDNIPhoto('canvasDNI', this)"></label>
+                                <label class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-0.5 rounded text-[11px] font-semibold cursor-pointer border">Galería<input type="file" accept="image/*" class="hidden" onchange="setSignatureOrDNIPhoto('canvasDNI', this)"></label>
+                                <button type="button" onclick="clearCanvas('canvasDNI')" class="bg-red-50 hover:bg-red-100 text-red-600 px-2 py-0.5 rounded text-[11px] font-semibold border border-red-200">Borrar</button>
+                            </div>
+                        </div>
+                        <div class="border border-slate-300 rounded bg-white relative w-full h-40">
+                            <canvas id="canvasDNI" class="absolute inset-0 w-full h-full canvas-container"></canvas>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </form>
 
         <!-- SECCIÓN 5: CROQUIS -->
         <div class="bg-white shadow-sm border border-slate-200 p-6 rounded-lg">
@@ -297,6 +286,74 @@
                 </label>
             </div>
             <div id="photoList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- SECCIÓN 7: PRESUPUESTO DE REPARACIÓN -->
+        <div class="bg-white shadow-sm border border-slate-200 p-6 rounded-lg">
+            <div class="flex flex-wrap justify-between items-center mb-4 border-b border-[#0071b9] pb-2 gap-2">
+                <div>
+                    <h2 class="text-lg font-bold text-[#004481]">PRESUPUESTO DE REPARACIÓN</h2>
+                    <p class="text-[11px] text-slate-500">Se exportará en hoja A4 horizontal independiente al final del PDF Completo.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <label class="text-xs font-semibold text-slate-600 flex items-center gap-1 bg-slate-50 px-2.5 py-1.5 rounded border border-slate-200">
+                        Moneda:
+                        <select id="budgetCurrency" onchange="recalculateBudget()" class="bg-transparent font-bold text-[#004481] outline-none">
+                            <option value="S/">S/ (PEN)</option>
+                            <option value="$">$ (USD)</option>
+                        </select>
+                    </label>
+                    <button onclick="addBudgetPartida()" class="bg-[#0071b9] hover:bg-[#0055a5] text-white px-3 py-1.5 text-xs rounded font-semibold transition-colors flex items-center gap-1 shadow-sm">+ Añadir Partida</button>
+                </div>
+            </div>
+            <div class="overflow-x-auto damage-table-container">
+                <table class="w-full text-left border-collapse damage-table" id="budgetTable">
+                    <thead>
+                        <tr>
+                            <th class="w-16">Ítem</th>
+                            <th>Descripción</th>
+                            <th class="w-20">Und</th>
+                            <th class="w-24">Metrado</th>
+                            <th class="w-28">Precio Unit.</th>
+                            <th class="w-28">Parcial</th>
+                            <th class="w-28">Sub-total</th>
+                            <th class="w-20">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="budgetTableBody"></tbody>
+                    <tfoot>
+                        <tr class="bg-slate-200/80 border-t-2 border-[#004481]">
+                            <td colspan="6" class="text-right font-bold text-[#004481] text-xs uppercase tracking-wider py-2.5 px-3">TOTAL COSTO DIRECTO</td>
+                            <td id="budgetDirectCostTotal" class="text-right font-bold text-[#004481] text-xs py-2.5 px-2 whitespace-nowrap">S/ 0.00</td>
+                            <td></td>
+                        </tr>
+                        <tr class="bg-white border-t border-slate-200">
+                            <td colspan="2" class="text-right font-semibold text-slate-700 text-xs uppercase py-2 px-3">GASTOS GENERALES + UTILIDAD</td>
+                            <td class="text-center font-bold text-slate-700 text-xs py-2 px-2">15%</td>
+                            <td colspan="3"></td>
+                            <td id="budgetGastosUtilidad" class="text-right font-semibold text-slate-700 text-xs py-2 px-2 whitespace-nowrap">S/ 0.00</td>
+                            <td></td>
+                        </tr>
+                        <tr class="bg-slate-200/80 border-t border-slate-300">
+                            <td colspan="6" class="text-right font-bold text-[#004481] text-xs uppercase tracking-wider py-2.5 px-3">SUBTOTAL</td>
+                            <td id="budgetSubtotalGeneral" class="text-right font-bold text-[#004481] text-xs py-2.5 px-2 whitespace-nowrap">S/ 0.00</td>
+                            <td></td>
+                        </tr>
+                        <tr class="bg-white border-t border-slate-200">
+                            <td colspan="2" class="text-right font-semibold text-slate-700 text-xs uppercase py-2 px-3">I.G.V. (18%)</td>
+                            <td class="text-center font-bold text-slate-700 text-xs py-2 px-2">18%</td>
+                            <td colspan="3"></td>
+                            <td id="budgetIGV" class="text-right font-semibold text-slate-700 text-xs py-2 px-2 whitespace-nowrap">S/ 0.00</td>
+                            <td></td>
+                        </tr>
+                        <tr class="bg-[#004481] text-white border-t-2 border-[#004481]">
+                            <td colspan="6" class="text-right font-bold text-xs uppercase tracking-wider py-3 px-3" style="background-color:#004481; color:#ffffff;">TOTAL GENERAL DE LOS DAÑOS POR EL SINIESTRO</td>
+                            <td id="budgetTotalGeneral" class="text-right font-bold text-sm py-3 px-2 whitespace-nowrap" style="background-color:#004481; color:#ffffff;">S/ 0.00</td>
+                            <td style="background-color:#004481;"></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
         </div>
     </main>
 
@@ -606,6 +663,19 @@
             document.getElementById('exportBar').classList.add('hidden');
             document.getElementById('btnSaveReport').classList.add('hidden');
             window.loadAdminReports();
+        };
+
+        window.createNewReportFromAdmin = () => {
+            if (!isCurrentUserAdmin) return;
+            window.createNewReport(true);
+            document.getElementById('adminDashboard').classList.add('hidden');
+            document.getElementById('inspectorView').classList.remove('hidden');
+            document.getElementById('btnBackToAdmin').classList.remove('hidden');
+            document.getElementById('exportBar').classList.remove('hidden');
+            const saveBtn = document.getElementById('btnSaveReport');
+            saveBtn.classList.remove('hidden');
+            saveBtn.innerText = "Guardar";
+            window.scrollTo(0, 0);
         };
     </script>
 
@@ -1103,8 +1173,200 @@
             return {
                 id: currentReportId, timestamp: Date.now(), title: document.getElementById('propNombre').value || "Sin Nombre", date: new Date().toLocaleDateString(),
                 form: { propNombre: document.getElementById('propNombre').value, propDNI: document.getElementById('propDNI').value, repNombre: document.getElementById('repNombre').value, repDNI: document.getElementById('repDNI').value, domicilio: document.getElementById('domicilio').value, distrito: document.getElementById('distrito').value, celular: document.getElementById('celular').value, correo: document.getElementById('correo').value, fechaInsp: document.getElementById('fechaInsp').value, horaInsp: document.getElementById('horaInsp').value, inspectorNombre: document.getElementById('inspectorNombre').value, descSiniestro: document.getElementById('descSiniestro').value, descInmueble: document.getElementById('descInmueble').value, descDanos: document.getElementById('descDanos').value },
-                damages: damages, croquis: croquisList, photos: photosData, firma: document.getElementById('canvasFirma').toDataURL(), dni: document.getElementById('canvasDNI').toDataURL()
+                damages: damages, budgetCurrency: document.getElementById('budgetCurrency')?.value || 'S/', budget: collectBudgetData(), croquis: croquisList, photos: photosData, firma: document.getElementById('canvasFirma').toDataURL(), dni: document.getElementById('canvasDNI').toDataURL()
             };
+        };
+
+        // --- LÓGICA DE PRESUPUESTO DE REPARACIÓN ---
+        let budgetPartidaCounter = 0;
+
+        function formatBudgetNumber(val) {
+            const num = parseFloat(val);
+            if (isNaN(num)) return "0.00";
+            return num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        window.addBudgetPartida = (partidaData = null) => {
+            budgetPartidaCounter++;
+            const pId = 'partida_' + Date.now() + '_' + budgetPartidaCounter;
+            const tbody = document.getElementById('budgetTableBody');
+
+            const tr = document.createElement('tr');
+            tr.className = 'budget-partida-row';
+            tr.setAttribute('data-partida-id', pId);
+            tr.innerHTML = `
+                <td class="text-center font-bold text-[#004481] bg-blue-50/70 bdg-p-code" style="background-color:#eff6ff;">01.00</td>
+                <td colspan="5" class="bg-blue-50/70" style="background-color:#eff6ff;">
+                    <input type="text" placeholder="Nombre de la Partida (Ej: Obras Preliminares, Pintura, Pisos...)" value="${(partidaData?.nombre || '').replace(/"/g, '&quot;')}" oninput="triggerAutoSave()" class="dmg-input bdg-p-name font-bold text-[#004481] uppercase">
+                </td>
+                <td class="text-right font-bold text-[#004481] bg-blue-50/70 whitespace-nowrap bdg-p-subtotal" style="background-color:#eff6ff;">S/ 0.00</td>
+                <td class="text-center bg-blue-50/70 whitespace-nowrap" style="background-color:#eff6ff;">
+                    <button onclick="addBudgetItem('${pId}')" class="bg-[#0071b9] hover:bg-[#0055a5] text-white px-2 py-0.5 rounded text-[11px] font-bold mr-1" title="Añadir ítem a esta partida">+ Ítem</button>
+                    <button onclick="removeBudgetPartida('${pId}')" class="text-red-500 hover:text-red-700 font-bold text-xs px-1" title="Eliminar partida completa">X</button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+
+            if (partidaData && Array.isArray(partidaData.items) && partidaData.items.length > 0) {
+                partidaData.items.forEach(item => addBudgetItem(pId, item));
+            } else {
+                addBudgetItem(pId);
+            }
+            recalculateBudget();
+        };
+
+        window.addBudgetItem = (pId, itemData = null) => {
+            const tbody = document.getElementById('budgetTableBody');
+            const partidaRow = tbody.querySelector(`tr.budget-partida-row[data-partida-id="${pId}"]`);
+            if (!partidaRow) return;
+
+            // Insertar justo después del último ítem perteneciente a esta partida
+            let insertAfter = partidaRow;
+            let next = partidaRow.nextElementSibling;
+            while (next && next.classList.contains('budget-item-row') && next.getAttribute('data-parent-id') === pId) {
+                insertAfter = next;
+                next = next.nextElementSibling;
+            }
+
+            const tr = document.createElement('tr');
+            tr.className = 'budget-item-row';
+            tr.setAttribute('data-parent-id', pId);
+            const selectedUm = itemData?.um || 'm2';
+            tr.innerHTML = `
+                <td class="text-center text-slate-600 font-medium bdg-i-code">01.01</td>
+                <td><input type="text" placeholder="Descripción del trabajo / reparación..." value="${(itemData?.desc || '').replace(/"/g, '&quot;')}" oninput="triggerAutoSave()" class="dmg-input bdg-i-desc"></td>
+                <td>
+                    <select onchange="triggerAutoSave()" class="dmg-input bdg-i-um border-none text-center">
+                        <option value="m2" ${selectedUm==='m2'?'selected':''}>m2</option>
+                        <option value="ml" ${selectedUm==='ml'?'selected':''}>ml</option>
+                        <option value="m3" ${selectedUm==='m3'?'selected':''}>m3</option>
+                        <option value="und" ${selectedUm==='und'?'selected':''}>und</option>
+                        <option value="glb" ${selectedUm==='glb'?'selected':''}>glb</option>
+                        <option value="pto" ${selectedUm==='pto'?'selected':''}>pto</option>
+                        <option value="kg" ${selectedUm==='kg'?'selected':''}>kg</option>
+                        <option value="otro" ${selectedUm==='otro'?'selected':''}>otro</option>
+                    </select>
+                </td>
+                <td><input type="number" step="0.01" min="0" placeholder="0.00" value="${itemData?.metrado ?? ''}" oninput="recalculateBudget(); triggerAutoSave();" class="dmg-input bdg-i-metrado text-right"></td>
+                <td><input type="number" step="0.01" min="0" placeholder="0.00" value="${itemData?.pu ?? ''}" oninput="recalculateBudget(); triggerAutoSave();" class="dmg-input bdg-i-pu text-right"></td>
+                <td class="text-right font-medium text-slate-700 whitespace-nowrap bdg-i-parcial">0.00</td>
+                <td class="text-center text-slate-300">-</td>
+                <td class="text-center"><button onclick="removeBudgetItem(this)" class="text-red-500 hover:text-red-700 font-bold text-xs" title="Eliminar ítem">X</button></td>
+            `;
+            insertAfter.insertAdjacentElement('afterend', tr);
+            recalculateBudget();
+        };
+
+        window.removeBudgetPartida = (pId) => {
+            const tbody = document.getElementById('budgetTableBody');
+            tbody.querySelectorAll(`tr[data-partida-id="${pId}"], tr[data-parent-id="${pId}"]`).forEach(el => el.remove());
+            recalculateBudget();
+            triggerAutoSave();
+        };
+
+        window.removeBudgetItem = (btn) => {
+            btn.closest('tr').remove();
+            recalculateBudget();
+            triggerAutoSave();
+        };
+
+        window.recalculateBudget = () => {
+            const currency = document.getElementById('budgetCurrency')?.value || 'S/';
+            const tbody = document.getElementById('budgetTableBody');
+            if (!tbody) return;
+
+            const partidaRows = tbody.querySelectorAll('tr.budget-partida-row');
+            let directCostTotal = 0;
+
+            partidaRows.forEach((pRow, pIdx) => {
+                const pNum = String(pIdx + 1).padStart(2, '0');
+                const pCodeEl = pRow.querySelector('.bdg-p-code');
+                if (pCodeEl) pCodeEl.innerText = `${pNum}.00`;
+
+                const pId = pRow.getAttribute('data-partida-id');
+                const itemRows = tbody.querySelectorAll(`tr.budget-item-row[data-parent-id="${pId}"]`);
+                let partidaSubtotal = 0;
+
+                itemRows.forEach((iRow, iIdx) => {
+                    const iNum = String(iIdx + 1).padStart(2, '0');
+                    const iCodeEl = iRow.querySelector('.bdg-i-code');
+                    if (iCodeEl) iCodeEl.innerText = `${pNum}.${iNum}`;
+
+                    const metrado = parseFloat(iRow.querySelector('.bdg-i-metrado')?.value) || 0;
+                    const pu = parseFloat(iRow.querySelector('.bdg-i-pu')?.value) || 0;
+                    const parcial = metrado * pu;
+                    partidaSubtotal += parcial;
+
+                    const parcialEl = iRow.querySelector('.bdg-i-parcial');
+                    if (parcialEl) parcialEl.innerText = formatBudgetNumber(parcial);
+                });
+
+                directCostTotal += partidaSubtotal;
+                const subEl = pRow.querySelector('.bdg-p-subtotal');
+                if (subEl) subEl.innerText = `${currency} ${formatBudgetNumber(partidaSubtotal)}`;
+            });
+
+            const totalEl = document.getElementById('budgetDirectCostTotal');
+            if (totalEl) totalEl.innerText = `${currency} ${formatBudgetNumber(directCostTotal)}`;
+
+            const gastosUtilidad = directCostTotal * 0.15;
+            const subtotalGeneral = directCostTotal + gastosUtilidad;
+            const igv = subtotalGeneral * 0.18;
+            const totalGeneral = subtotalGeneral + igv;
+
+            const guEl = document.getElementById('budgetGastosUtilidad');
+            if (guEl) guEl.innerText = `${currency} ${formatBudgetNumber(gastosUtilidad)}`;
+
+            const subGenEl = document.getElementById('budgetSubtotalGeneral');
+            if (subGenEl) subGenEl.innerText = `${currency} ${formatBudgetNumber(subtotalGeneral)}`;
+
+            const igvEl = document.getElementById('budgetIGV');
+            if (igvEl) igvEl.innerText = `${currency} ${formatBudgetNumber(igv)}`;
+
+            const totGenEl = document.getElementById('budgetTotalGeneral');
+            if (totGenEl) totGenEl.innerText = `${currency} ${formatBudgetNumber(totalGeneral)}`;
+        };
+
+        window.collectBudgetData = () => {
+            const tbody = document.getElementById('budgetTableBody');
+            if (!tbody) return [];
+            const result = [];
+            tbody.querySelectorAll('tr.budget-partida-row').forEach((pRow, pIdx) => {
+                const pNum = String(pIdx + 1).padStart(2, '0');
+                const pId = pRow.getAttribute('data-partida-id');
+                const nombre = pRow.querySelector('.bdg-p-name')?.value || '';
+                const items = [];
+                let subtotal = 0;
+
+                tbody.querySelectorAll(`tr.budget-item-row[data-parent-id="${pId}"]`).forEach((iRow, iIdx) => {
+                    const iNum = String(iIdx + 1).padStart(2, '0');
+                    const desc = iRow.querySelector('.bdg-i-desc')?.value || '';
+                    const um = iRow.querySelector('.bdg-i-um')?.value || 'm2';
+                    const metradoVal = iRow.querySelector('.bdg-i-metrado')?.value || '';
+                    const puVal = iRow.querySelector('.bdg-i-pu')?.value || '';
+                    const metrado = parseFloat(metradoVal) || 0;
+                    const pu = parseFloat(puVal) || 0;
+                    const parcial = metrado * pu;
+                    subtotal += parcial;
+
+                    items.push({
+                        code: `${pNum}.${iNum}`,
+                        desc,
+                        um,
+                        metrado: metradoVal,
+                        pu: puVal,
+                        parcial
+                    });
+                });
+
+                result.push({
+                    code: `${pNum}.00`,
+                    nombre,
+                    subtotal,
+                    items
+                });
+            });
+            return result;
         };
 
         window.saveToLocalDB = (report) => { if(localDB) { localDB.transaction("reports", "readwrite").objectStore("reports").put(report); localStorage.setItem('frmec_active_report_id', report.id); } };
@@ -1119,6 +1381,11 @@
             document.getElementById('damageTableBody').innerHTML = ''; damageRowCount = 0;
             if (r.damages && r.damages.length > 0) r.damages.forEach(rowData => addDamageRow(rowData)); else addDamageRow();
 
+            if (document.getElementById('budgetCurrency')) document.getElementById('budgetCurrency').value = r.budgetCurrency || 'S/';
+            document.getElementById('budgetTableBody').innerHTML = ''; budgetPartidaCounter = 0;
+            if (r.budget && r.budget.length > 0) r.budget.forEach(pData => addBudgetPartida(pData)); else addBudgetPartida();
+            recalculateBudget();
+
             document.getElementById('croquisContainer').innerHTML = ''; croquisCount = 0;
             if (r.croquis && r.croquis.length > 0) r.croquis.forEach(c => addCroquisSheet(c.title, c.dataUrl));
 
@@ -1130,9 +1397,9 @@
 
         function loadLocalReportOffline(id) { if(localDB) { const req = localDB.transaction("reports", "readonly").objectStore("reports").get(id); req.onsuccess = () => { if(req.result) window.renderLoadedReport(req.result); }; } }
         window.closeReportsListModal = () => { document.getElementById('reportsListModal').classList.add('hidden'); };
-        window.createNewReport = () => { if(confirm("¿Empezar un nuevo reporte en blanco?")) { currentReportId = Date.now().toString(); window.loadedReportOriginalEmail = null; document.querySelectorAll('#inspectorView input, #inspectorView textarea').forEach(el => el.value = ''); photosData = []; renderPhotos(); clearCanvas('canvasFirma'); clearCanvas('canvasDNI'); document.getElementById('croquisContainer').innerHTML = ''; croquisCount = 0; document.getElementById('damageTableBody').innerHTML = ''; addDamageRow(); triggerAutoSave(); } };
+        window.createNewReport = (skipConfirm = false) => { if(skipConfirm || confirm("¿Empezar un nuevo reporte en blanco?")) { currentReportId = Date.now().toString(); window.loadedReportOriginalEmail = null; document.querySelectorAll('#inspectorView input, #inspectorView textarea').forEach(el => el.value = ''); photosData = []; renderPhotos(); clearCanvas('canvasFirma'); clearCanvas('canvasDNI'); document.getElementById('croquisContainer').innerHTML = ''; croquisCount = 0; document.getElementById('damageTableBody').innerHTML = ''; addDamageRow(); if(document.getElementById('budgetCurrency')) document.getElementById('budgetCurrency').value = 'S/'; document.getElementById('budgetTableBody').innerHTML = ''; budgetPartidaCounter = 0; addBudgetPartida(); triggerAutoSave(); } };
         document.querySelectorAll('#inspectionForm input, textarea').forEach(el => el.addEventListener('input', triggerAutoSave));
-        setupCanvasDrawing('canvasFirma'); setupCanvasDrawing('canvasDNI'); addDamageRow();
+        setupCanvasDrawing('canvasFirma'); setupCanvasDrawing('canvasDNI'); addDamageRow(); addBudgetPartida();
 
         window.filterAdminTable = () => {
             const query = document.getElementById('adminSearchInput').value.toLowerCase();
@@ -1172,14 +1439,34 @@
 
             try {
                 const { jsPDF } = window.jspdf; const doc = new jsPDF({ format: 'a4' });
-                const pageWidth = doc.internal.pageSize.getWidth(), pageHeight = doc.internal.pageSize.getHeight();
                 const outputFilename = isAsegurado ? `${document.getElementById('propNombre').value||'Acta'}_Asegurado.pdf` : `${document.getElementById('propNombre').value||'Acta'}_Reporte.pdf`;
-                
-                const drawHeader = () => { doc.setFillColor(0, 68, 129); doc.rect(0, 0, pageWidth, 20, 'F'); doc.setTextColor(255, 255, 255); doc.setFontSize(14); doc.setFont("helvetica", "bold"); doc.text("ACTA DE INSPECCIÓN", 15, 13); doc.setTextColor(0, 0, 0); };
-                const drawFooter = (p, t) => { doc.setDrawColor(200, 200, 200); doc.setLineWidth(0.5); doc.line(15, pageHeight - 15, pageWidth - 15, pageHeight - 15); doc.setFontSize(8); doc.setTextColor(100, 100, 100); doc.setFont("helvetica", "normal"); doc.text("FRMEC | Reporte", 15, pageHeight - 10); doc.text(`Página ${p} de ${t}`, pageWidth - 35, pageHeight - 10); };
+
+                const drawHeader = () => {
+                    const pw = doc.internal.pageSize.getWidth();
+                    doc.setFillColor(0, 68, 129);
+                    doc.rect(0, 0, pw, 20, 'F');
+                    doc.setTextColor(255, 255, 255);
+                    doc.setFontSize(14);
+                    doc.setFont("helvetica", "bold");
+                    doc.text("ACTA DE INSPECCIÓN", 15, 13);
+                    doc.setTextColor(0, 0, 0);
+                };
+                const drawFooter = (p, t) => {
+                    const pw = doc.internal.pageSize.getWidth();
+                    const ph = doc.internal.pageSize.getHeight();
+                    doc.setDrawColor(200, 200, 200);
+                    doc.setLineWidth(0.5);
+                    doc.line(15, ph - 15, pw - 15, ph - 15);
+                    doc.setFontSize(8);
+                    doc.setTextColor(100, 100, 100);
+                    doc.setFont("helvetica", "normal");
+                    doc.text("FRMEC | Reporte", 15, ph - 10);
+                    doc.text(`Página ${p} de ${t}`, pw - 35, ph - 10);
+                };
+                const pageWidth = doc.internal.pageSize.getWidth(), pageHeight = doc.internal.pageSize.getHeight();
                 
                 drawHeader(); doc.setFontSize(14); doc.setFont("helvetica", "bold"); doc.setTextColor(0, 68, 129); doc.text("FICHA DE DATOS DE INSPECCIÓN", 15, 30); doc.setDrawColor(0, 113, 185); doc.setLineWidth(0.8); doc.line(15, 33, 110, 33);
-                doc.autoTable({ startY: 38, body: [["Nombre propietario:", document.getElementById('propNombre').value, "DNI propietario:", document.getElementById('propDNI').value],["Nombre representante:", document.getElementById('repNombre').value, "DNI representante:", document.getElementById('repDNI').value],["Dirección:", document.getElementById('domicilio').value, "Distrito:", document.getElementById('distrito').value],["Celular:", document.getElementById('celular').value, "Correo:", document.getElementById('correo').value],["Fecha inspección:", document.getElementById('fechaInsp').value, "Hora inspección:", document.getElementById('horaInsp').value],["Inspector:", document.getElementById('inspectorNombre').value, "", ""]], theme: 'plain', styles: { fontSize: 9, cellPadding: 4, textColor: [0, 0, 0] }, columnStyles: { 0: { fontStyle: 'bold', textColor: [0, 68, 129], cellWidth: 45 }, 1: { cellWidth: 45 }, 2: { fontStyle: 'bold', textColor: [0, 68, 129], cellWidth: 45 }, 3: { cellWidth: 45 } }, didDrawPage: function () { drawHeader(); }, willDrawCell: function(data) { doc.setDrawColor(226, 232, 240); doc.setLineWidth(0.2); doc.line(data.cell.x, data.cell.y + data.cell.height, data.cell.x + data.cell.width, data.cell.y + data.cell.height); } });
+                doc.autoTable({ startY: 38, margin: { left: 15, right: 15 }, body: [["Nombre propietario:", document.getElementById('propNombre').value, "DNI propietario:", document.getElementById('propDNI').value],["Nombre representante:", document.getElementById('repNombre').value, "DNI representante:", document.getElementById('repDNI').value],["Dirección:", document.getElementById('domicilio').value, "Distrito:", document.getElementById('distrito').value],["Celular:", document.getElementById('celular').value, "Correo:", document.getElementById('correo').value],["Fecha inspección:", document.getElementById('fechaInsp').value, "Hora inspección:", document.getElementById('horaInsp').value],["Inspector:", document.getElementById('inspectorNombre').value, "", ""]], theme: 'plain', styles: { fontSize: 9, cellPadding: 4, textColor: [0, 0, 0] }, columnStyles: { 0: { fontStyle: 'bold', textColor: [0, 68, 129], cellWidth: 44 }, 1: { cellWidth: 44 }, 2: { fontStyle: 'bold', textColor: [0, 68, 129], cellWidth: 44 }, 3: { cellWidth: 44 } }, didDrawPage: function () { drawHeader(); }, willDrawCell: function(data) { doc.setDrawColor(226, 232, 240); doc.setLineWidth(0.2); doc.line(data.cell.x, data.cell.y + data.cell.height, data.cell.x + data.cell.width, data.cell.y + data.cell.height); } });
                 
                 let yPos = doc.lastAutoTable.finalY + 10;
                 [{t: "Descripción General", d: 'descSiniestro'}, {t: "Descripción Inmueble", d: 'descInmueble'}, {t: "Descripción Daños", d: 'descDanos'}].forEach(sec => { if (document.getElementById(sec.d).value) { doc.autoTable({ startY: yPos, margin: { left: 15, right: 15, top: 25, bottom: 20 }, head: [[sec.t]], body: [[document.getElementById(sec.d).value]], theme: 'plain', headStyles: { fontStyle: 'bold', fontSize: 11, textColor: [0, 68, 129] }, bodyStyles: { fontSize: 9, textColor: [30, 41, 59], halign: 'left' }, didDrawPage: function () { drawHeader(); } }); yPos = doc.lastAutoTable.finalY + 5; } });
@@ -1227,6 +1514,93 @@
                         
                         if (isRight) yPos += 80; 
                     } 
+                }
+
+                const budgetData = collectBudgetData();
+                const hasBudgetItems = budgetData.some(p => p.nombre.trim() !== '' || p.items.some(it => it.desc.trim() !== '' || (parseFloat(it.metrado) || 0) > 0 || (parseFloat(it.pu) || 0) > 0));
+                if (hasBudgetItems) {
+                    doc.addPage('a4', 'landscape');
+                    drawHeader();
+                    const lPageWidth = doc.internal.pageSize.getWidth();
+                    doc.setFontSize(14); doc.setFont("helvetica", "bold"); doc.setTextColor(0, 68, 129);
+                    doc.text("PRESUPUESTO DE REPARACIÓN", 15, 30);
+                    doc.setDrawColor(0, 113, 185); doc.setLineWidth(0.8); doc.line(15, 33, 125, 33);
+
+                    const currency = document.getElementById('budgetCurrency')?.value || 'S/';
+                    const budgetBody = [];
+                    let totalCostoDirecto = 0;
+
+                    budgetData.forEach(partida => {
+                        totalCostoDirecto += partida.subtotal;
+                        budgetBody.push([
+                            { content: partida.code, styles: { fontStyle: 'bold', textColor: [0, 68, 129], fillColor: [239, 246, 255], halign: 'center' } },
+                            { content: (partida.nombre || 'SIN NOMBRE').toUpperCase(), colSpan: 5, styles: { fontStyle: 'bold', textColor: [0, 68, 129], fillColor: [239, 246, 255] } },
+                            { content: `${currency} ${formatBudgetNumber(partida.subtotal)}`, styles: { fontStyle: 'bold', textColor: [0, 68, 129], fillColor: [239, 246, 255], halign: 'right' } }
+                        ]);
+
+                        partida.items.forEach(item => {
+                            if (!item.desc.trim() && (parseFloat(item.metrado) || 0) === 0 && (parseFloat(item.pu) || 0) === 0) return;
+                            budgetBody.push([
+                                { content: item.code, styles: { halign: 'center', textColor: [71, 85, 105] } },
+                                { content: item.desc || '-' },
+                                { content: item.um, styles: { halign: 'center' } },
+                                { content: formatBudgetNumber(item.metrado), styles: { halign: 'right' } },
+                                { content: formatBudgetNumber(item.pu), styles: { halign: 'right' } },
+                                { content: formatBudgetNumber(item.parcial), styles: { halign: 'right', fontStyle: 'bold' } },
+                                { content: '', styles: { halign: 'right' } }
+                            ]);
+                        });
+                    });
+
+                    const gastosUtilidad = totalCostoDirecto * 0.15;
+                    const subtotalGeneral = totalCostoDirecto + gastosUtilidad;
+                    const igv = subtotalGeneral * 0.18;
+                    const totalGeneral = subtotalGeneral + igv;
+
+                    budgetBody.push([
+                        { content: 'TOTAL COSTO DIRECTO', colSpan: 6, styles: { fontStyle: 'bold', textColor: [0, 68, 129], fillColor: [219, 234, 254], halign: 'right', fontSize: 8.5 } },
+                        { content: `${currency} ${formatBudgetNumber(totalCostoDirecto)}`, styles: { fontStyle: 'bold', textColor: [0, 68, 129], fillColor: [219, 234, 254], halign: 'right', fontSize: 8.5 } }
+                    ]);
+                    budgetBody.push([
+                        { content: 'GASTOS GENERALES + UTILIDAD', colSpan: 2, styles: { fontStyle: 'bold', textColor: [30, 41, 59], fillColor: [255, 255, 255], halign: 'right', fontSize: 8 } },
+                        { content: '15%', styles: { fontStyle: 'bold', textColor: [30, 41, 59], fillColor: [255, 255, 255], halign: 'center', fontSize: 8 } },
+                        { content: '', colSpan: 3, styles: { fillColor: [255, 255, 255] } },
+                        { content: `${currency} ${formatBudgetNumber(gastosUtilidad)}`, styles: { fontStyle: 'bold', textColor: [30, 41, 59], fillColor: [255, 255, 255], halign: 'right', fontSize: 8 } }
+                    ]);
+                    budgetBody.push([
+                        { content: 'SUBTOTAL', colSpan: 6, styles: { fontStyle: 'bold', textColor: [0, 68, 129], fillColor: [219, 234, 254], halign: 'right', fontSize: 8.5 } },
+                        { content: `${currency} ${formatBudgetNumber(subtotalGeneral)}`, styles: { fontStyle: 'bold', textColor: [0, 68, 129], fillColor: [219, 234, 254], halign: 'right', fontSize: 8.5 } }
+                    ]);
+                    budgetBody.push([
+                        { content: 'I.G.V. (18%)', colSpan: 2, styles: { fontStyle: 'bold', textColor: [30, 41, 59], fillColor: [255, 255, 255], halign: 'right', fontSize: 8 } },
+                        { content: '18%', styles: { fontStyle: 'bold', textColor: [30, 41, 59], fillColor: [255, 255, 255], halign: 'center', fontSize: 8 } },
+                        { content: '', colSpan: 3, styles: { fillColor: [255, 255, 255] } },
+                        { content: `${currency} ${formatBudgetNumber(igv)}`, styles: { fontStyle: 'bold', textColor: [30, 41, 59], fillColor: [255, 255, 255], halign: 'right', fontSize: 8 } }
+                    ]);
+                    budgetBody.push([
+                        { content: 'TOTAL GENERAL DE LOS DAÑOS POR EL SINIESTRO', colSpan: 6, styles: { fontStyle: 'bold', textColor: [255, 255, 255], fillColor: [0, 68, 129], halign: 'right', fontSize: 9 } },
+                        { content: `${currency} ${formatBudgetNumber(totalGeneral)}`, styles: { fontStyle: 'bold', textColor: [255, 255, 255], fillColor: [0, 68, 129], halign: 'right', fontSize: 9 } }
+                    ]);
+
+                    doc.autoTable({
+                        startY: 38,
+                        margin: { left: 15, right: 15, top: 26, bottom: 20 },
+                        head: [["Ítem", "Descripción", "Und", "Metrado", "Precio Unit.", "Parcial", "Sub-total"]],
+                        body: budgetBody,
+                        theme: 'grid',
+                        headStyles: { fillColor: [0, 68, 129], textColor: 255, fontSize: 8.5, halign: 'center', fontStyle: 'bold' },
+                        bodyStyles: { fontSize: 8, textColor: [30, 41, 59], cellPadding: 3 },
+                        columnStyles: {
+                            0: { cellWidth: 20 },
+                            1: { cellWidth: lPageWidth - 190 },
+                            2: { cellWidth: 18 },
+                            3: { cellWidth: 26 },
+                            4: { cellWidth: 29 },
+                            5: { cellWidth: 32 },
+                            6: { cellWidth: 32 }
+                        },
+                        didDrawPage: function () { drawHeader(); }
+                    });
                 }
                 
                 for (let i = 1; i <= doc.internal.getNumberOfPages(); i++) { doc.setPage(i); drawFooter(i, doc.internal.getNumberOfPages()); } 
